@@ -34,14 +34,34 @@
 .lp .topbar {background:var(--navy);color:#fff;font-size:14.5px;font-weight:600;text-align:center;padding:11px 16px;line-height:1.45}
 
 .lp header {position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line-soft)}
-.lp .header-in {display:flex;align-items:center;justify-content:space-between;height:76px}
-.lp .logo {display:flex;align-items:center;gap:11px;font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.lp .header-in {display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.lp .logo {display:flex;align-items:center;gap:11px;font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--ink);flex:none;white-space:nowrap}
 .lp .logo img {width:42px;height:44px;object-fit:contain}
 .lp .logo .bar {color:var(--blue-bright)}
 .lp nav.main {display:flex;align-items:center;gap:40px}
 .lp nav.main a {font-size:16.5px;font-weight:500;color:#33475C}
 .lp nav.main a:hover {color:var(--blue)}
 .lp nav.main .btn {padding:13px 26px;font-size:16.5px;margin-left:6px;color:#fff}
+
+/* ===== burger + menu mobile off-canvas (kanan) ===== */
+.lp .burger {display:none;flex:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:none;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;padding:0}
+.lp .burger span {display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.lp .burger.open span:nth-child(1) {transform:translateY(7px) rotate(45deg)}
+.lp .burger.open span:nth-child(2) {opacity:0}
+.lp .burger.open span:nth-child(3) {transform:translateY(-7px) rotate(-45deg)}
+.lp .menu-overlay {position:fixed;inset:0;background:rgba(10,31,50,.45);z-index:70;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.lp .menu-overlay.open {opacity:1;visibility:visible}
+.lp .mobile-menu {position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);background:#fff;z-index:80;transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility .28s ease;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(10,31,50,.18)}
+.lp .mobile-menu.open {transform:translateX(0);visibility:visible}
+.lp .mm-head {display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line-soft)}
+.lp .mm-head .logo {font-size:21px}
+.lp .mm-head .logo img {width:32px;height:34px}
+.lp .mm-close {background:none;border:none;font-size:30px;line-height:1;color:var(--ink);cursor:pointer;padding:4px 8px}
+.lp .mobile-menu nav {display:flex;flex-direction:column;padding:12px 20px}
+.lp .mobile-menu nav a {font-size:18px;font-weight:600;color:var(--ink);padding:13px 4px;border-bottom:1px solid var(--line-soft)}
+.lp .mobile-menu nav a:last-child {border-bottom:none}
+.lp .mm-cta {margin-top:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.lp .mm-cta .btn {width:100%}
 
 .lp .hero {padding:64px 0 72px}
 .lp .hero-grid {display:grid;grid-template-columns:1.02fr .98fr;grid-template-areas:"main photo" "side photo";column-gap:56px;align-items:start}
@@ -230,8 +250,8 @@
   .lp .header-in {height:64px}
   .lp .logo {font-size:23px}
   .lp .logo img {width:36px;height:38px}
-  .lp nav.main {gap:22px}
-  .lp nav.main a {font-size:15.5px}
+  .lp nav.main {display:none}
+  .lp .burger {display:inline-flex}
   .lp .hero {padding:36px 0 48px}
   .lp .hero-grid {grid-template-columns:1fr;grid-template-areas:"main" "photo" "side";row-gap:26px}
   .lp .hero h1 {font-size:34px}

@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { trackOpenAILeadCreated } from '@/lib/openaiAds'
 import './site-chrome.css'
 
@@ -7,6 +8,15 @@ const WA_NAYKA = 'https://wa.me/6289504656116?text=Halo,%20saya%20tertarik%20den
 const WA_SISKA = 'https://wa.me/6285794313420'
 
 export function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false) }
+    document.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prevOverflow }
+  }, [menuOpen])
   return (
     <div className="chrome">
       <div className="topbar">Terpasang di 443+ lokasi &middot; Harga otomatis sesuai ukuran pintu &middot; Admin AI 24 jam<span className="d-only"> &middot; Produksi sendiri di Kudus</span></div>
@@ -22,8 +32,28 @@ export function SiteHeader() {
             <a href="/artikel">Artikel</a>
             <a className="btn d-only" href={WA_NAYKA} onClick={trackOpenAILeadCreated} target="_blank" rel="noopener">Chat Admin</a>
           </nav>
+          <button className={`burger${menuOpen ? ' open' : ''}`} type="button" aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}><span /><span /><span /></button>
         </div>
       </header>
+      <div className={`menu-overlay${menuOpen ? ' open' : ''}`} aria-hidden="true" onClick={() => setMenuOpen(false)} />
+      <aside className={`mobile-menu${menuOpen ? ' open' : ''}`} id="mobile-menu" aria-hidden={!menuOpen}>
+        <div className="mm-head">
+          <a className="logo" href="/" onClick={() => setMenuOpen(false)}><img src="/images/landing/logo.png" alt="Floodbar" /><span>Flood<span className="bar">Bar</span></span></a>
+          <button className="mm-close" type="button" aria-label="Tutup menu" onClick={() => setMenuOpen(false)}>&times;</button>
+        </div>
+        <nav>
+          <a href="/#harga" onClick={() => setMenuOpen(false)}>Harga</a>
+          <a href="/#cara-kerja" onClick={() => setMenuOpen(false)}>Cara kerja</a>
+          <a href="/#bukti" onClick={() => setMenuOpen(false)}>Bukti</a>
+          <a href="/#garansi" onClick={() => setMenuOpen(false)}>Garansi</a>
+          <a href="/#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+          <a href="/artikel" onClick={() => setMenuOpen(false)}>Artikel</a>
+        </nav>
+        <div className="mm-cta">
+          <a className="btn" href={WA_NAYKA} onClick={trackOpenAILeadCreated} target="_blank" rel="noopener">Chat Admin</a>
+          <a className="btn outline" href="/order">Pesan Sekarang</a>
+        </div>
+      </aside>
     </div>
   )
 }
