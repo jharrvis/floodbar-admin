@@ -478,6 +478,12 @@ export default function HomePage() {
   </div>
 </section>
 
+{/* ===== FOOTER ===== */}
+<footer style={{ background: '#0b1220', color: '#cbd5e1', padding: '28px 20px 96px', textAlign: 'center', fontSize: 14 }}>
+  <p style={{ margin: '0 0 8px' }}>&copy; {new Date().getFullYear()} FloodBar.id — Sekat pintu anti banjir custom. Diproduksi di Kudus, Jawa Tengah.</p>
+  <a href="/kebijakan-privasi" style={{ color: '#93c5fd', textDecoration: 'underline' }}>Kebijakan Privasi</a>
+</footer>
+
 {/* ===== STICKY BAR (mobile) ===== */}
 <div className="sticky-bar">
   <div>

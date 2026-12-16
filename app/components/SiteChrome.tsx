@@ -83,6 +83,7 @@ export function SiteFooter() {
               <a href="/order">Pesan Sekarang</a>
               <a href="/order-status">Cek Status Pesanan</a>
               <a href="/#harga">Hitung Harga</a>
+              <a href="/kebijakan-privasi">Kebijakan Privasi</a>
             </div>
             <div className="foot-col">
               <h4>Hubungi Admin</h4>

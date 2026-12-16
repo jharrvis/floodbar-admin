@@ -312,6 +312,8 @@ export default function OrderPageClient() {
       const result = await response.json()
 
       if (result.success) {
+        ;(window as any).dataLayer = (window as any).dataLayer || []
+        ;(window as any).dataLayer.push({ event: 'order_submit' })
         if (result.paymentUrl && selectedPaymentMethod === 'xendit') {
           // Redirect to Xendit payment page
           window.location.href = result.paymentUrl
