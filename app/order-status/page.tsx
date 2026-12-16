@@ -357,6 +357,10 @@ export default function OrderStatusPage() {
         </div>
       </div>
 
+      <footer className="text-center text-sm text-gray-400 py-8">
+        <a href="/kebijakan-privasi" className="underline hover:text-gray-200">Kebijakan Privasi</a>
+      </footer>
+
       {/* WhatsApp Button */}
       <a
         href={`https://wa.me/${settings?.contact?.phone?.replace(/[^0-9]/g, '') || '6289504656116'}?text=Halo,%20saya%20ingin%20bertanya%20tentang%20status%20order%20FloodBar%20saya`}

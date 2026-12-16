@@ -790,6 +790,9 @@ export default function OrderPageClient() {
                       {submitting ? 'Memproses...' : (selectedPaymentMethod === 'xendit' ? 'Lanjut ke Pembayaran' : 'Buat Pesanan')}
                     </button>
                   </div>
+                  <p className="text-sm text-gray-500 mt-3">
+                    Dengan membuat pesanan, Anda menyetujui <a href="/kebijakan-privasi" target="_blank" rel="noopener" className="text-blue-600 underline">Kebijakan Privasi</a> kami.
+                  </p>
                 </div>
               )}
 
