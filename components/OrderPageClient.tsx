@@ -53,7 +53,11 @@ export default function OrderPageClient() {
     province: '',
     postalCode: ''
   })
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('xendit')
+  // Xendit ditutup sementara (17 Des 2026): order dikirim sebagai 'manual',
+  // API /api/orders hanya membuat invoice Xendit bila method === 'xendit'.
+  // Untuk mengembalikan: ganti default ini ke 'xendit', tombol Data Diri ke setStep(4), dan tampilkan lagi langkah Pembayaran di indikator.
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('manual')
+  const [submittedOrderId, setSubmittedOrderId] = useState('')
   const [processingPayment, setProcessingPayment] = useState(false)
   const [orderSummary, setOrderSummary] = useState<OrderSummary>({
     subtotal: 0,
@@ -314,6 +318,7 @@ export default function OrderPageClient() {
       if (result.success) {
         ;(window as any).dataLayer = (window as any).dataLayer || []
         ;(window as any).dataLayer.push({ event: 'order_submit' })
+        if (result.orderId) setSubmittedOrderId(result.orderId)
         if (result.paymentUrl && selectedPaymentMethod === 'xendit') {
           // Redirect to Xendit payment page
           window.location.href = result.paymentUrl
@@ -453,7 +458,6 @@ export default function OrderPageClient() {
                 { num: 1, title: 'Produk', icon: Package },
                 { num: 2, title: 'Pengiriman', icon: Truck },
                 { num: 3, title: 'Data Diri', icon: User },
-                { num: 4, title: 'Pembayaran', icon: CreditCard },
                 { num: 5, title: 'Selesai', icon: Send }
               ].map((stepItem) => {
                 const Icon = stepItem.icon
@@ -738,13 +742,16 @@ export default function OrderPageClient() {
                       Kembali
                     </button>
                     <button
-                      onClick={() => setStep(4)}
-                      disabled={!customerData.name || !customerData.email || !validateEmail(customerData.email) || !customerData.phone || !customerData.address}
+                      onClick={submitOrder}
+                      disabled={submitting || !customerData.name || !customerData.email || !validateEmail(customerData.email) || !customerData.phone || !customerData.address}
                       className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md disabled:opacity-50"
                     >
-                      Lanjut ke Pembayaran
+                      {submitting ? 'Mengirim...' : 'Kirim'}
                     </button>
                   </div>
+                  <p className="text-sm text-gray-500 mt-3">
+                    Dengan mengirim data pesanan, Anda menyetujui <a href="/kebijakan-privasi" target="_blank" rel="noopener" className="text-blue-600 underline">Kebijakan Privasi</a> kami. Tim kami akan menghubungi Anda untuk konfirmasi dan informasi pembayaran.
+                  </p>
                 </div>
               )}
 
@@ -804,15 +811,15 @@ export default function OrderPageClient() {
                       <Send size={32} className="text-green-600" />
                     </div>
                     <h2 className="text-2xl font-semibold text-green-600 mb-2">
-                      Pesanan Berhasil Dibuat!
+                      Data Pesanan Anda Sudah Kami Terima!
                     </h2>
                     <p className="text-gray-600">
-                      Invoice telah dikirim ke email Anda dan notifikasi WhatsApp akan segera dikirim.
+                      Terima kasih. Data pesanan Anda sudah kami terima dan diteruskan ke tim kami melalui email. Tim kami akan menghubungi Anda melalui WhatsApp/telepon untuk konfirmasi pesanan dan informasi pembayaran.
                     </p>
                   </div>
                   <div className="bg-gray-50 p-4 rounded-md mb-6">
                     <p className="text-sm text-gray-600 mb-2">Order ID:</p>
-                    <p className="font-mono font-bold text-lg">#ORD-{Date.now()}</p>
+                    <p className="font-mono font-bold text-lg">{submittedOrderId || '-'}</p>
                   </div>
                   <button
                     onClick={() => window.location.href = '/'}
