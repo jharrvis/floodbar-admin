@@ -55,7 +55,7 @@ export default function OrderPageClient() {
   })
   // Xendit ditutup sementara (17 Des 2026): order dikirim sebagai 'manual',
   // API /api/orders hanya membuat invoice Xendit bila method === 'xendit'.
-  // Untuk mengembalikan: ganti default ini ke 'xendit', tombol Data Diri ke setStep(4), dan tampilkan lagi langkah Pembayaran di indikator.
+  // Untuk mengembalikan: ganti default ini ke 'xendit', tombol Data Diri ke setStep(4), tampilkan lagi langkah Pembayaran di indikator (cabang redirect WA di submitOrder otomatis tidak terpakai).
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('manual')
   const [submittedOrderId, setSubmittedOrderId] = useState('')
   const [processingPayment, setProcessingPayment] = useState(false)
@@ -327,7 +327,28 @@ export default function OrderPageClient() {
           alert('Order berhasil dibuat tetapi link pembayaran tidak dapat dibuat. Silakan hubungi customer service untuk melanjutkan pembayaran.')
           setStep(5) // Go to confirmation
         } else {
-          setStep(5) // Go to confirmation for other payment methods
+          // Xendit ditutup sementara: order sudah tersimpan di database,
+          // lanjutkan ke WhatsApp resmi FloodBar dengan ringkasan pesanan.
+          const lines = [
+            'Halo FloodBar, saya mau pre-order FloodBar Custom.',
+            '',
+            ...(result.orderId ? [`Nomor Order: ${result.orderId}`] : []),
+            ...orderItems.map((item) => `Produk: ${item.name} (${item.width} x ${item.height} cm) x ${item.quantity} unit - Rp ${item.totalPrice.toLocaleString('id-ID')}`),
+            `Subtotal: Rp ${orderSummary.subtotal.toLocaleString('id-ID')}`,
+            ...(shippingData ? [`Ongkos Kirim: Rp ${shippingData.cost.toLocaleString('id-ID')}`] : []),
+            `Grand Total: Rp ${orderSummary.grandTotal.toLocaleString('id-ID')}`,
+            '',
+            `Nama: ${customerData.name}`,
+            `No. Telepon: ${customerData.phone}`,
+            `Email: ${customerData.email}`,
+            `Alamat: ${customerData.address}`,
+            ...([customerData.city, customerData.province, customerData.postalCode].filter(Boolean).length
+              ? [`Kota/Provinsi/Kode Pos: ${[customerData.city, customerData.province, customerData.postalCode].filter(Boolean).join(', ')}`]
+              : []),
+            '',
+            'Mohon info konfirmasi dan pembayaran. Terima kasih.'
+          ]
+          window.location.href = `https://wa.me/6289504656116?text=${encodeURIComponent(lines.join('\n'))}`
         }
       } else {
         alert('Gagal membuat order: ' + result.error)
