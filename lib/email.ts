@@ -100,7 +100,7 @@ export async function sendOrderEmailToCustomer(orderId: string, orderData: Order
   const emailContent = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background-color: #1e40af; color: white; padding: 20px; text-align: center;">
-        <h1 style="margin: 0;">FloodBar Invoice</h1>
+        <h1 style="margin: 0;">Pesanan FloodBar Diterima</h1>
         <p style="margin: 5px 0;">Order ID: ${orderId}</p>
       </div>
 
@@ -131,20 +131,22 @@ export async function sendOrderEmailToCustomer(orderId: string, orderData: Order
         </div>
 
         <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-          <h3 style="margin-top: 0; color: #374151;">Ringkasan Pembayaran</h3>
+          <h3 style="margin-top: 0; color: #374151;">Ringkasan Pesanan</h3>
           <p>Subtotal Produk: ${formatCurrency(orderData.orderSummary.subtotal)}</p>
           <p>Ongkos Kirim: ${formatCurrency(orderData.orderSummary.shippingCost)}</p>
           <hr style="margin: 15px 0;">
           <p style="font-weight: bold; font-size: 18px; color: #1e40af;">
-            Total Pembayaran: ${formatCurrency(orderData.orderSummary.grandTotal)}
+            Estimasi Total: ${formatCurrency(orderData.orderSummary.grandTotal)}
           </p>
         </div>
 
         <div style="background: #fef3c7; border: 1px solid #f59e0b; padding: 15px; border-radius: 8px;">
-          <h3 style="margin-top: 0; color: #92400e;">Instruksi Pembayaran</h3>
+          <h3 style="margin-top: 0; color: #92400e;">Langkah Berikutnya</h3>
           <p style="margin-bottom: 0; color: #92400e;">
-            Silakan lakukan pembayaran sesuai metode yang dipilih: <strong>${orderData.payment.method}</strong>.
-            Tim kami akan menghubungi Anda setelah pembayaran dikonfirmasi.
+            Data pesanan Anda sudah kami terima. Tim FloodBar akan mengonfirmasi
+            spesifikasi, ongkos kirim, dan total akhir melalui WhatsApp.
+            Mohon jangan melakukan pembayaran sebelum menerima instruksi pembayaran
+            resmi dari tim kami.
           </p>
         </div>
       </div>
@@ -169,7 +171,7 @@ export async function sendOrderEmailToCustomer(orderId: string, orderData: Order
     const info = await transporter.sendMail({
       from: `"${emailSettings.emailFrom}" <${emailSettings.gmailUser}>`,
       to: orderData.customer.email,
-      subject: `Invoice FloodBar - Order ${orderId}`,
+      subject: `Pesanan FloodBar Diterima - Order ${orderId}`,
       html: emailContent
     })
 
@@ -304,8 +306,9 @@ export async function sendOrderEmailToAdmin(orderId: string, orderData: OrderDat
         <div style="background: #fee2e2; border: 2px solid #ef4444; padding: 20px; border-radius: 8px;">
           <h2 style="margin-top: 0; color: #dc2626;">⚠️ TINDAKAN DIPERLUKAN</h2>
           <ul style="color: #dc2626; margin: 0; padding-left: 20px;">
-            <li style="margin-bottom: 8px;">Pantau status pembayaran di admin panel</li>
-            <li style="margin-bottom: 8px;">Siapkan proses produksi setelah pembayaran dikonfirmasi</li>
+            <li style="margin-bottom: 8px;">Hubungi pelanggan melalui WhatsApp untuk mengonfirmasi pesanan</li>
+            <li style="margin-bottom: 8px;">Kirim instruksi pembayaran manual setelah spesifikasi, ongkir, dan total akhir disepakati</li>
+            <li style="margin-bottom: 8px;">Siapkan proses produksi setelah pembayaran terkonfirmasi</li>
           </ul>
         </div>
       </div>
